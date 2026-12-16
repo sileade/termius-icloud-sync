@@ -245,7 +245,7 @@ load_launchd() {
     log_info "Загрузка LaunchAgent..."
     
     # Выгружаем если уже загружен
-    if launchctl list | grep -q "com.user.termius-import"; then
+    if grep -q "com.user.termius-import" <<< "$(launchctl list)"; then
         launchctl unload "$plist_path" 2>/dev/null || true
     fi
     
